@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ed5b34">
+    <meta name="description" content="Prepare a PNR enquiry and continue to the official Indian Railways enquiry service.">
+    <title>Trackway — PNR status</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="pnr.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Trackway home">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">trackway</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="journey-planner.html">Journey planner</a>
+        <a href="pnr-status.html" aria-current="page">PNR status</a>
+        <a href="train-tracking.html">Train tracking</a>
+      </nav>
+      <div class="topbar-tools"><span class="mode-label"><i></i> Ticket enquiry</span></div>
+    </header>
+
+    <main class="tool-page">
+      <a class="back-link" href="index.html">← All tools</a>
+      <section class="pnr-section standalone-tool" aria-labelledby="pnr-heading">
+        <div class="pnr-heading">
+          <div><p class="kicker"><span>01</span> Ticket enquiry</p><h1 id="pnr-heading">Check PNR status</h1></div>
+          <span class="heading-index">01 / 03</span>
+        </div>
+        <p class="tool-intro">Enter the 10-digit PNR from your ticket. Trackway prepares it for you; the official enquiry service provides the current status.</p>
+        <form class="pnr-form" id="pnr-form" novalidate>
+          <label class="pnr-field">
+            <span>10-digit PNR number</span>
+            <input id="pnr-number" name="pnr" inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9]{10}" placeholder="e.g. 1234567890" aria-describedby="pnr-helper pnr-result" required>
+          </label>
+          <button class="pnr-button" type="submit">Prepare enquiry <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="pnr-status" id="pnr-status" aria-live="polite">
+          <p id="pnr-helper">Your PNR is not saved or sent to Trackway. Open the official Indian Railways enquiry to see live information.</p>
+          <div id="pnr-result" class="pnr-result" hidden>
+            <div><span>Prepared PNR</span><strong id="pnr-display">----------</strong></div>
+            <div class="pnr-actions">
+              <button class="copy-pnr-button" id="copy-pnr" type="button">Copy PNR</button>
+              <a class="pnr-link" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en" target="_blank" rel="noopener noreferrer">Open PNR enquiry <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="tool-note">Live PNR data is not connected to Trackway. The official service may require additional verification.</p>
+      </section>
+      <footer>
+        <div><strong>Trackway</strong><p>Live ticket enquiries are handled by the official service.</p></div>
+        <a class="booking-link" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en" target="_blank" rel="noopener noreferrer">Official PNR enquiry <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ed5b34">
+    <meta name="description" content="Prepare a train number and continue to NTES for official live running status.">
+    <title>Trackway — Train tracking</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="tracking.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Trackway home">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">trackway</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="journey-planner.html">Journey planner</a>
+        <a href="pnr-status.html">PNR status</a>
+        <a href="train-tracking.html" aria-current="page">Train tracking</a>
+      </nav>
+      <div class="topbar-tools"><span class="mode-label"><i></i> Running enquiry</span></div>
+    </header>
+
+    <main class="tool-page">
+      <a class="back-link" href="index.html">← All tools</a>
+      <section class="tracking-section standalone-tool" aria-labelledby="tracking-heading">
+        <div class="tracking-heading">
+          <div><p class="kicker"><span>01</span> Running enquiry</p><h1 id="tracking-heading">Track a train</h1></div>
+          <span class="heading-index">01 / 03</span>
+        </div>
+        <p class="tool-intro">Enter a 4 or 5 digit train number. Trackway prepares it for you; NTES provides official live running status.</p>
+        <form class="tracking-form" id="tracking-form" novalidate>
+          <label class="tracking-field">
+            <span>Train number</span>
+            <input id="train-number" name="trainNumber" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{4,5}" placeholder="e.g. 12301" aria-describedby="tracking-helper tracking-result" required>
+          </label>
+          <button class="tracking-button" type="submit">Prepare tracking <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="tracking-status" id="tracking-status" aria-live="polite">
+          <p id="tracking-helper">The train number is not saved or sent to Trackway. Open the official NTES service to see live running information.</p>
+          <div id="tracking-result" class="tracking-result" hidden>
+            <div><span>Prepared train</span><strong id="tracking-display">-----</strong></div>
+            <div class="tracking-actions">
+              <button class="copy-train-button" id="copy-train" type="button">Copy number</button>
+              <a class="tracking-link" href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Open NTES <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="tool-note">Trackway does not fetch or display live train location. The official service provides the current running status.</p>
+      </section>
+      <footer>
+        <div><strong>Trackway</strong><p>Live train status is handled by the official NTES service.</p></div>
+        <a class="booking-link" href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Open official NTES <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

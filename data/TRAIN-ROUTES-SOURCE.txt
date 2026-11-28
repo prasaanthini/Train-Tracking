@@ -1,0 +1,8 @@
+Train routes in trains.js are derived from trains_dict.json and stations_dict.json in:
+https://github.com/BhanuTeella/Indian-Railways-Data
+
+Source commit: 31b2e1e26395c7ff267b00c843f689c195471d6b
+Upstream data license: CC0 1.0 Universal
+License text: https://github.com/BhanuTeella/Indian-Railways-Data/blob/31b2e1e26395c7ff267b00c843f689c195471d6b/LICENSE
+
+The source is community maintained and may be incomplete or out of date. Train route matches are suggestions only and do not provide live running, fare, or seat availability information.

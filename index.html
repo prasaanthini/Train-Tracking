@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ed5b34">
+    <meta name="description" content="Choose a Trackway tool to plan a train journey, check a PNR, or find official live train status.">
+    <title>Trackway — Rail journey tools</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="home-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Trackway home">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">trackway</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="journey-planner.html">Journey planner</a>
+        <a href="pnr-status.html">PNR status</a>
+        <a href="train-tracking.html">Train tracking</a>
+      </nav>
+      <div class="topbar-tools"><span class="mode-label"><i></i> Rail journey tools</span></div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="dashboard-hero">
+        <div class="dashboard-copy">
+          <p class="kicker"><span>01</span> Trackway rail desk</p>
+          <h1>Make your next<br><em>trip a good one.</em></h1>
+          <p class="dashboard-intro">Plan routes, compare connections, or open official train status tools.</p>
+          <a class="dashboard-primary-link" href="journey-planner.html">Start planning <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="journey-scene" aria-label="Illustration of a sample rail route, not live train tracking">
+          <div class="journey-scene-top">
+            <span class="scene-label"><i></i> ROUTE PREVIEW</span>
+            <span class="scene-count">01 — 03</span>
+          </div>
+          <div class="scene-stations">
+            <div><span class="scene-station-code">DR</span><strong>Dadar</strong><small>START</small></div>
+            <div><span class="scene-station-code">TNA</span><strong>Thane</strong><small>CHANGE</small></div>
+            <div><span class="scene-station-code">LTT</span><strong>Tilak Terminal</strong><small>ARRIVE</small></div>
+          </div>
+          <div class="scene-track" aria-hidden="true">
+            <span class="scene-track-line"></span>
+            <span class="scene-stop scene-stop-one"></span>
+            <span class="scene-stop scene-stop-two"></span>
+            <span class="scene-stop scene-stop-three"></span>
+            <span class="scene-train">↗</span>
+          </div>
+          <div class="scene-bottom">
+            <span>ROUTE IDEAS, NOT LIVE LOCATION</span>
+            <span class="scene-doodle" aria-hidden="true">✳</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section" aria-labelledby="feature-heading">
+        <div class="feature-heading">
+          <div>
+            <p class="kicker"><span>02</span> Your tools</p>
+            <h2 id="feature-heading">What would you like to do?</h2>
+          </div>
+          <p>Each tool opens on its own page.</p>
+        </div>
+
+        <div class="feature-grid">
+          <a class="feature-card feature-card-primary" href="journey-planner.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M10 37V11h28v26M10 18h28M17 11v26m14-26v26M6 37h36M15 31l4-5 5 3 8-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="21" r="2" fill="currentColor"/></svg>
+            </span>
+            <span class="feature-number">01 / PLAN</span>
+            <strong>Journey planner</strong>
+            <span class="feature-description">Compare routes, explore connections, see the stop map, and prepare for Tatkal booking.</span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="feature-card" href="pnr-status.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M8 13h32v22H8zM15 13v22m18-22v22M18 20h12m-12 6h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19v10m40-10v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="feature-number">02 / ENQUIRY</span>
+            <strong>PNR status</strong>
+            <span class="feature-description">Prepare your 10-digit PNR and continue to the official enquiry to view its latest status.</span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="feature-card" href="train-tracking.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M14 37h20m-17-5-4 5m21-5 4 5M15 29h18l3-7-3-12H15l-3 12 3 7Zm0 0 2 5h14l2-5M17 20h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="25" r="1.7" fill="currentColor"/><circle cx="30" cy="25" r="1.7" fill="currentColor"/></svg>
+            </span>
+            <span class="feature-number">03 / RUNNING STATUS</span>
+            <strong>Train tracking</strong>
+            <span class="feature-description">Enter a train number, then open NTES to check official live running status.</span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="planner-shortcut-section" aria-labelledby="planner-shortcuts-heading">
+        <div class="planner-shortcut-heading">
+          <div>
+            <p class="kicker"><span>03</span> Explore planner tools</p>
+            <h2 id="planner-shortcuts-heading">More ways to shape the trip.</h2>
+          </div>
+          <p>Choose an icon to open that tool.</p>
+        </div>
+        <div class="planner-shortcut-grid">
+          <a class="planner-shortcut shortcut-map" href="journey-planner.html#map-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 12 18 7l12 5 11-5v29l-11 5-12-5-11 5V12Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m18 7 0 29m12-24v29M12 27l7-7 8 6 9-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="16" r="2" fill="currentColor"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Interactive route map</strong><small>Explore stops on a schematic</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-recommend" href="journey-planner.html#recommendation-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m24 6 4.7 11.3L41 22l-12.3 4.7L24 39l-4.7-12.3L7 22l12.3-4.7L24 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m36 7 1.8 4.2L42 13l-4.2 1.8L36 19l-1.8-4.2L30 13l4.2-1.8L36 7Z" fill="currentColor"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Smart recommendations</strong><small>Rank routes by what matters</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-connect" href="journey-planner.html#connections-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 14h12v10H8zm20 10h12v10H28zM20 19h8m-4-4 4 4-4 4m0 12h-8m4-4-4 4 4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Connecting journeys</strong><small>See one-change route ideas</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-compare" href="journey-planner.html#comparison-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 13h12v8H8zm20 14h12v8H28zM20 17h8v14m0 0-5-5m5 5 5-5M8 30h12v8H8z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Route comparison</strong><small>Direct versus one change</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-saved" href="journey-planner.html#saved-trips-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M13 8h22v32L24 33l-11 7V8Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 15h12m-12 6h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Saved trips</strong><small>Keep plans on this device</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-tatkal" href="journey-planner.html#tatkal-clock">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="25" r="16" stroke="currentColor" stroke-width="2.4"/><path d="M24 15v11l8 5M18 5h12m-6 0v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Tatkal countdown</strong><small>See the opening window</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-tripcard" href="journey-planner.html#trip-details-section">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 8h28v32H10zM16 16h16m-16 7h16m-16 7h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m31 33 2 2 5-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Trip card</strong><small>Create a shareable summary</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="planner-shortcut shortcut-alternatives" href="journey-planner.html#alternatives-panel">
+            <span class="planner-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M9 12h12l7 12h11m-6-6 6 6-6 6M9 36h12l7-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="planner-shortcut-copy"><strong>Route alternatives</strong><small>Browse available segments</small></span><span class="planner-shortcut-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="planner-shortcut-note">All planner icons open the Journey Planner at the selected tool. Schedule-based previews are not live train data.</p>
+      </section>
+
+      <footer>
+        <div><strong>Trackway</strong><p>Independent planning tools. Official services handle live enquiries and bookings.</p></div>
+        <a class="booking-link" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">Continue on IRCTC <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </body>
+</html>

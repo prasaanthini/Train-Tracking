@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ed5b34">
+    <meta name="description" content="Plan an Indian train journey and prepare for Tatkal booking.">
+    <title>Trackway — Journey planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data/stations.js" defer></script>
+    <script src="data/trains.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Trackway home">
+        <span class="brand-symbol" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-name">trackway</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="journey-planner.html" aria-current="page">Journey planner</a>
+        <a href="pnr-status.html">PNR status</a>
+        <a href="train-tracking.html">Train tracking</a>
+      </nav>
+      <div class="topbar-tools">
+        <span class="mode-label"><i></i> Journey desk</span>
+        <span class="clock" id="india-clock" aria-label="Current time in India">--:-- IST</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span>01</span> Indian rail journey desk</p>
+          <h1>Find the route.<br><em>Be ready to book.</em></h1>
+        </div>
+        <div class="hero-meta">
+          <div class="route-orbit" aria-hidden="true">
+            <span class="orbit-point point-a"></span>
+            <span class="orbit-line"></span>
+            <span class="orbit-point point-b"></span>
+          </div>
+          <p>Compare scheduled route segments and calculate the Tatkal opening window before you head to IRCTC.</p>
+        </div>
+      </section>
+
+      <section class="workspace" id="trip-details-section" aria-label="Train journey planner">
+        <div class="planner">
+          <div class="section-heading">
+            <div>
+              <p class="kicker"><span>02</span> Trip details</p>
+              <h2>Build your journey</h2>
+            </div>
+            <span class="heading-index">A / 01</span>
+          </div>
+
+          <form id="journey-form">
+            <div class="journey-grid">
+              <div class="station-fields">
+                <label class="field">
+                  <span class="field-label">Departure</span>
+                  <input id="origin" name="origin" autocomplete="off" placeholder="From station" required>
+                </label>
+                <span class="swap-mark" aria-hidden="true">→</span>
+                <label class="field">
+                  <span class="field-label">Arrival</span>
+                  <input id="destination" name="destination" autocomplete="off" placeholder="To station" required>
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Travel date</span>
+                <input id="journey-date" name="journeyDate" type="date" required>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Coach type</span>
+                <select id="travel-class" name="travelClass">
+                  <option value="sleeper">Sleeper · SL</option>
+                  <option value="ac">AC class</option>
+                </select>
+              </label>
+
+              <label class="field stopover-field">
+                <span class="field-label">Via stops <small>Optional</small></span>
+                <input id="stopovers" name="stopovers" autocomplete="off" placeholder="Add stations in travel order">
+              </label>
+            </div>
+
+            <div class="form-footer">
+              <p id="station-data-status">Choose stations from the suggestions.</p>
+              <div class="form-actions">
+                <button class="clear-button" id="clear-journey" type="button">Reset trip</button>
+                <button class="primary-button" type="submit">
+                  Prepare route
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="opening-panel" id="tatkal-clock" aria-live="polite">
+          <div class="opening-head">
+            <p class="kicker"><span>03</span> Tatkal clock</p>
+            <span class="live-chip"><i></i> IST</span>
+          </div>
+          <div class="opening-content">
+            <p class="opening-caption">Booking opens</p>
+            <h2 id="tatkal-time">Choose a date</h2>
+            <p id="tatkal-caption">The opening window is one day before travel.</p>
+            <div class="countdown" id="countdown" aria-live="off">--:--:--</div>
+          </div>
+          <button class="reminder-button" id="reminder-button" type="button" disabled>
+            Set opening alert
+          </button>
+          <p class="reminder-note" id="reminder-note" aria-live="polite">Keep this tab open for an in-browser alert.</p>
+          <div class="rule-strip">
+            <span></span>
+            <p id="tatkal-rule-text">Sleeper 11:00 AM · AC 10:00 AM IST</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="saved-trips-section" id="saved-trips-section" aria-labelledby="saved-trips-heading">
+        <div class="saved-trips-heading">
+          <div>
+            <p class="kicker"><span>04</span> Your collection</p>
+            <h2 id="saved-trips-heading">Saved trips</h2>
+          </div>
+          <span class="saved-trips-local">Stored on this device</span>
+        </div>
+        <form class="save-trip-form" id="save-trip-form">
+          <label class="save-trip-name">
+            <span>Name this trip</span>
+            <input id="saved-trip-name" maxlength="48" autocomplete="off" placeholder="e.g. Weekend in Mumbai">
+          </label>
+          <button class="save-trip-button" type="submit">Save current trip <span aria-hidden="true">+</span></button>
+        </form>
+        <div class="saved-trips-list" id="saved-trips-list" aria-live="polite">
+          <div class="saved-trips-empty">
+            <span aria-hidden="true">✳</span>
+            <div><strong>Your next trip, ready when you are.</strong><p>Prepare a route and travel date, then save it here for quick access.</p></div>
+          </div>
+        </div>
+        <p class="saved-trips-note">Trips are saved only in this browser. Resetting the active trip does not remove your saved trips.</p>
+      </section>
+
+      <section class="recommendation-section" id="recommendation-section" aria-labelledby="recommendation-heading">
+        <div class="recommendation-heading">
+          <div>
+            <p class="kicker"><span>05</span> Smart choice</p>
+            <h2 id="recommendation-heading">Recommended trains</h2>
+          </div>
+          <label class="recommendation-filter">
+            <span>Prefer</span>
+            <select id="recommendation-filter">
+              <option value="balanced">Balanced route</option>
+              <option value="direct">Direct boarding</option>
+              <option value="shortest">Shortest segment</option>
+              <option value="fewest">Fewest route stops</option>
+            </select>
+          </label>
+        </div>
+        <div class="recommendation-content" id="recommendation-content" aria-live="polite">
+          <div class="recommendation-empty">
+            <span aria-hidden="true">01</span>
+            <div>
+              <strong>Waiting for route matches</strong>
+              <p>Prepare a journey to receive ranked train suggestions.</p>
+            </div>
+          </div>
+        </div>
+        <p class="recommendation-note">Recommendations use route order and station coverage from the bundled schedule. Actual departure times, running status, fares, and seats require live timetable data and are not estimated here.</p>
+      </section>
+
+      <section class="connections-section" id="connections-section" aria-labelledby="connections-heading">
+        <div class="connections-heading">
+          <div>
+            <p class="kicker"><span>06</span> Change trains</p>
+            <h2 id="connections-heading">Connecting journeys</h2>
+          </div>
+          <span class="heading-index">Two trains · one change</span>
+        </div>
+        <div class="connections-content" id="connections-content" aria-live="polite">
+          <div class="connections-empty">
+            <strong>Connection options appear here</strong>
+            <p>Prepare a route to find journeys using two scheduled trains and one interchange.</p>
+          </div>
+        </div>
+        <p class="connections-note">Connections are route-sequence suggestions only. Transfer times, same-day feasibility, live running, fares, and seat availability are not provided or verified; confirm both trains on official services before travel.</p>
+      </section>
+
+      <section class="comparison-section" id="comparison-section" aria-labelledby="comparison-heading">
+        <div class="comparison-heading">
+          <div>
+            <p class="kicker"><span>07</span> At a glance</p>
+            <h2 id="comparison-heading">Route comparison</h2>
+          </div>
+          <span class="heading-index">Direct vs. one change</span>
+        </div>
+        <div class="comparison-content" id="comparison-content" aria-live="polite">
+          <p class="comparison-empty">Prepare a route to compare direct and connecting options.</p>
+        </div>
+        <p class="comparison-note">Stop counts are intermediate stations in the bundled route snapshot. This comparison does not include travel time, transfer feasibility, fares, live status, or seat availability.</p>
+      </section>
+
+      <section class="trip-card-section" id="trip-card-panel" aria-labelledby="trip-card-heading" hidden>
+        <div class="trip-card-heading">
+          <div>
+            <p class="kicker"><span>08</span> Take it with you</p>
+            <h2 id="trip-card-heading">Your trip card</h2>
+          </div>
+          <div class="trip-card-actions">
+            <button class="trip-card-action" id="copy-trip-card" type="button">Copy</button>
+            <button class="trip-card-action" id="share-trip-card" type="button">Share</button>
+            <button class="trip-card-action trip-card-print" id="print-trip-card" type="button">Print</button>
+          </div>
+        </div>
+        <div class="trip-card" id="trip-card-content" aria-live="polite"></div>
+        <p class="trip-card-note">Created on this device from your selected trip and bundled route data. Nothing is sent anywhere unless you choose Share or Copy.</p>
+      </section>
+
+      <section class="map-section" id="map-section" aria-labelledby="map-heading">
+        <div class="map-heading">
+          <div>
+            <p class="kicker"><span>09</span> Schedule map</p>
+            <h2 id="map-heading">Interactive route map</h2>
+          </div>
+          <label class="map-train-select">
+            <span>Train</span>
+            <select id="map-train-select" disabled>
+              <option value="">Prepare a route first</option>
+            </select>
+          </label>
+        </div>
+        <div class="route-map" id="route-map" aria-live="polite">
+          <div class="map-empty">
+            <div class="map-empty-track" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div>
+              <strong>No route selected</strong>
+              <p>Prepare a journey to turn matching train stops into an interactive route diagram.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section" id="alternatives-panel" aria-label="Route alternatives">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="kicker"><span>10</span> Route view</p>
+            <h2>Alternative segments</h2>
+          </div>
+          <span class="heading-index">B / 02</span>
+        </div>
+
+        <div class="alternatives-content" id="alternatives-content">
+          <div class="empty-state">
+            <div class="empty-rail" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div>
+              <strong>Waiting for a route</strong>
+              <p>Enter a valid origin and destination to scan the bundled timetable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          <strong>Trackway</strong>
+          <p>Route data is a community snapshot, not live inventory.</p>
+        </div>
+        <a class="booking-link" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">
+          Continue on IRCTC <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
